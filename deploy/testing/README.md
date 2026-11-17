@@ -32,7 +32,7 @@ absolute, e.g. `FHIR_RAG_MED_DIR=../../../../other/fhir-rag-med`:
 
 | Container | Checkout (`.env` variable) | Used by |
 |---|---|---|
-| shap-client (`stage/shap-client:testing`: Python runtime only) | `shap-client` (`SHAP_CLIENT_DIR`) | risk_prediction, risk_prediction_diseases |
+| shap-client (`stage/shap-client:testing`, built from the checkout's `Dockerfile`; the checkout is mounted over its code and models) | `shap-client` (`SHAP_CLIENT_DIR`) | risk_prediction, risk_prediction_diseases |
 | fhir-rag-med (its own image, `src` mounted), Redis database 1 | `fhir-rag-med` (`FHIR_RAG_MED_DIR`) | shap_explain, ask_llm (calls its LLM provider on the internet) |
 | onfhir-feast (`onfhir-feast-standalone.jar` and `definitions` mounted), PostgreSQL database `onfhir_feast` | `onfhir-feast` (`ONFHIR_FEAST_DIR`) | risk_prediction_form, risk_prediction |
 
@@ -71,7 +71,7 @@ npx ng build risk-prediction --configuration production --base-href /smart-apps/
 ...
 docker build -t srdc/smart-apps:testing -f ./docker/Dockerfile .
 # ML services
-docker build -t stage/shap-client:testing stage-fhir-repository/deploy/testing/ml/shap-client
+docker build -t stage/shap-client:testing shap-client
 cd fhir-rag-med && docker build -t fhir-rag-med .
 cd onfhir-feast && mvn package -DskipTests   # onfhir-feast-server/target/onfhir-feast-standalone.jar
 ```

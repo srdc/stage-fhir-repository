@@ -28,7 +28,7 @@ x-limits: &limits
 services:
   stage-shap-client:
     <<: *limits
-    # code and models of the shap-client checkout (deploy/kroniq/ml/shap-client.Dockerfile)
+    # code and models of the shap-client checkout (its Dockerfile)
     image: ${SHAP_CLIENT_IMAGE}
     container_name: stage-shap-client
 
