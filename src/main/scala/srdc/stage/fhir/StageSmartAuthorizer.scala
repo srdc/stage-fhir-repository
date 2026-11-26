@@ -25,8 +25,10 @@ class StageSmartAuthorizer extends IAuthorizer {
 
   override def furtherParamsInAuthzContext: List[String] = delegate.furtherParamsInAuthzContext
 
+  // A demo token (the public demonstrator account) only gets the access of DemoAccess, whatever its other scopes
   override def authorize(authzContext: AuthzContext, fhirRequest: FHIRRequest): AuthzResult =
-    delegate.authorize(authzContext, fhirRequest)
+    if (DemoAccess.isDemoToken(authzContext)) DemoAccess.authorize(fhirRequest)
+    else delegate.authorize(authzContext, fhirRequest)
 
   override def authorizeForPublic(fhirRequest: FHIRRequest): AuthzResult = delegate.authorizeForPublic(fhirRequest)
 }
