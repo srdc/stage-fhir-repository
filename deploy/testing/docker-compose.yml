@@ -1,5 +1,5 @@
 # Local simulation of the STAGE server on https://stage.testing.eu (127.0.0.1 in the Windows hosts file), with the same
-# paths as https://kroniq.srdc.com.tr (deploy/kroniq): the STAGE repository (FHIR, CDS Hooks and SMART Health Links),
+# paths as https://stage.srdc.com.tr (deploy/stage-srdc): the STAGE repository (FHIR, CDS Hooks and SMART Health Links),
 # onAuth and the smart-apps, behind an nginx with a mkcert certificate. See README.md.
 #   ./setup.sh                      (once: certificate, onAuth configuration, .env)
 #   docker compose up -d
@@ -77,8 +77,8 @@ services:
       - APP_CONF_FILE=/testing/application-testing.conf
       - DB_HOST=mongo
       - DB_NAME=stage
-      - FHIR_ROOT_URL=https://stage.testing.eu/stage-fhir
-      - AUTHZ_SERVER_ROOT_URL=https://stage.testing.eu/stage-onauth/api/smart
+      - FHIR_ROOT_URL=https://stage.testing.eu/fhir
+      - AUTHZ_SERVER_ROOT_URL=https://stage.testing.eu/onauth/api/smart
       - JWKS_PATH=/repo/fhir-conf/jwks.json
       - SHC_SIGNING_KEY_ID=Fd_ncCoG4zYPoNit-tYEQ4YLQzraKqQ-kH1r8PN9TW0
       - ML_SERVICE_URL=${ML_SERVICE_URL:-http://shap-client:8001}
@@ -86,10 +86,10 @@ services:
       - ONFHIR_FEAST_URL=${ONFHIR_FEAST_URL:-http://onfhir-feast:8085/onfhir-feast/api}
       # onfhir-feast data source of this repository (local/onfhir-feast/application.conf)
       - ONFHIR_FEAST_DATA_SOURCE_ID=stageFhir
-      # SMART Health Links of this repository: nginx maps /stage-shl/shl/... to <server>/shl/...
-      - SHL_PUBLIC_BASE_URL=https://stage.testing.eu/stage-shl
+      # SMART Health Links of this repository: nginx maps /shl/... to <server>/shl/...
+      - SHL_PUBLIC_BASE_URL=https://stage.testing.eu
     ports:
-      # direct access, bypassing nginx (same port as deploy/kroniq)
+      # direct access, bypassing nginx (same port as deploy/stage-srdc)
       - 127.0.0.1:7702:8080
 
   # The former Node shl-server, replaced by the repository's SMART Health Links: only as the reference of the
@@ -123,8 +123,8 @@ services:
       - stage-testing
 
   stage-onauth:
-    # built from the stage-onauth checkout (docker build -t stage/onauth:testing .): its entrypoint points the
-    # onauth-manager paths to /stage-onauth, which the nexus image (2026-10-06) does not do yet
+    # built from the stage-onauth checkout (docker build -t stage/onauth:testing .): served under /onauth
+    # (ONAUTH_SERVER_PATH), the path onauth-manager is built for
     image: ${ONAUTH_IMAGE:-stage/onauth:testing}
     container_name: stage-testing-onauth
     depends_on:
@@ -140,7 +140,7 @@ services:
       - FHIR_HOST=http://stage-fhir:8080/fhir
       - AUDIT_HOST=http://stage-fhir:8080/fhir
       - ONAUTH_SERVER_NAME=stage.testing.eu
-      - ONAUTH_SERVER_PATH=stage-onauth
+      - ONAUTH_SERVER_PATH=onauth
       - ONAUTH_SERVER_PROTOCOL=https
       - DOCKER_CONTAINER_HOST=stage-onauth
       - REDIRECT_MANAGER_RELATIVE=true
@@ -272,7 +272,7 @@ services:
     container_name: stage-testing-smart-apps
     environment:
       - SERVER_NAME=stage.testing.eu
-      - SERVER_PATH=/smart-apps/
+      - SERVER_PATH=/
     restart: unless-stopped
     networks:
       - stage-testing

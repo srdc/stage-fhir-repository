@@ -34,8 +34,8 @@ import urllib.request
 HERE = pathlib.Path(__file__).resolve().parent
 SEED_DIR = HERE / 'local' / 'seed'
 HOST = 'https://stage.testing.eu'
-STAGE_FHIR = HOST + '/stage-fhir'
-TOKEN_ENDPOINT = HOST + '/stage-onauth/api/smart/token'
+STAGE_FHIR = HOST + '/fhir'
+TOKEN_ENDPOINT = HOST + '/onauth/api/smart/token'
 
 # The patients' clinical data (the SMART Health Card documents are created by the apps)
 TYPES = ['Observation', 'Condition', 'MedicationStatement', 'FamilyMemberHistory', 'Goal', 'CarePlan']

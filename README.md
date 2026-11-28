@@ -59,7 +59,7 @@ layout: the `*_DIR` variables in `deploy/testing/.env`, see its README):
 | `onfhir-cds` | `git@gitlab.srdc.com.tr:onfhir/onfhir-cds.git` | `onfhir-cds-2.13-stage` | 1.1-SNAPSHOT | building this repository (CDS services) |
 | `stage-fhir-repository` | `git@github.com:srdc/stage-fhir-repository.git` | `main` | 1.0 | this repository |
 | `ng-smart-on-fhir` | `git@github.com:srdc/ng-smart-on-fhir.git` | `main` | 1.3.1 (npm) | the apps' SMART library; smart-apps installs it from npm, the checkout is only needed to change it |
-| `smart-apps` | `git@github.com:srdc/smart-on-fhir-web-apps.git` | `merging-ml-llm` | | the STAGE apps |
+| `smart-apps` | `git@github.com:srdc/smart-on-fhir-web-apps.git` | `storyboard-demonstrator` | | the STAGE apps |
 | `stage-onauth` | `https://gitlab.srdc.com.tr/stage/stage-onauth.git` | `master` | | onAuth image and realm `smart` (`deploy/testing`) |
 | `shap-client` | `git@gitlab.srdc.com.tr:onfhir/shap-client.git` | `stage-v0.3.1-integration` | | risk prediction models (`deploy/testing`) |
 | `fhir-rag-med` | `git@gitlab.srdc.com.tr:onfhir/fhir-rag-med.git` | `master` | | LLM explanations (`deploy/testing`) |
@@ -120,7 +120,8 @@ Locally it uses onAuth with `fhir-conf/*-local.json`.
 
 Docker: `docker-compose.yml` runs MongoDB and the repository (`application-docker.conf`, deployment values in the
 environment: `FHIR_ROOT_URL`, `DB_NAME`, `JWKS_PATH`, `SHC_SIGNING_KEY_ID`); the repository serves its SMART Health
-Links itself (`<server>/shl`). Deployment on kroniq.srdc.com.tr: `deploy/kroniq`.
+Links itself (`<server>/shl`). Deployment on stage.srdc.com.tr: `deploy/stage-srdc` (`deploy/kroniq`: the former
+server kroniq.srdc.com.tr, until it is removed).
 
 ## License
 

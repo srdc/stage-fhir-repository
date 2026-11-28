@@ -11,7 +11,8 @@ An onFHIR 3.4.1 (Scala 2.13, Java 11) FHIR R4 server for STAGE that also serves:
 - SMART Health Cards issuing (`Patient/[id]/$health-cards-issue`, from onFHIR);
 - SMART Health Links (`src/main/scala/srdc/stage/shl`, `<server>/shl`, links in MongoDB collection `shl_links`).
 
-Deployments: `deploy/kroniq` (the server, https://kroniq.srdc.com.tr) and `deploy/testing` (a local copy of it on
+Deployments: `deploy/stage-srdc` (the server, https://stage.srdc.com.tr; paths `/fhir`, `/shl`, `/onauth`,
+the dashboard at `/`, the apps at `/<app>/`), `deploy/kroniq` (the former server, until it is removed) and `deploy/testing` (a local copy of it on
 https://stage.testing.eu, with onAuth, the apps and the ML services). Read `README.md`, then the README of the
 deployment you work on.
 
@@ -58,7 +59,7 @@ stage.testing.eu` in the hosts file.
 ## Pitfalls
 
 - Windows Git Bash rewrites arguments starting with `/`: `export MSYS_NO_PATHCONV=1` before
-  `ng build ... --base-href /smart-apps/<app>/`, then check the served `index.html` has the right `<base href>`.
+  `ng build ... --base-href /<app>/`, then check the served `index.html` has the right `<base href>`.
 - After changing `ui-components` or `common` in smart-apps, rebuild the library and then every deployed app that uses
   it (e.g. dashboard and risk-prediction), then the smart-apps image.
 - onAuth stores its realm on the first start only: after `setup.sh` changes it, drop its databases and flush Redis

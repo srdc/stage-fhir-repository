@@ -29,7 +29,8 @@ fi
 
 # 2) onAuth metadata of the repository (issuer and endpoints on stage.testing.eu)
 for f in authorization-server-metadata.json smart-configuration.json; do
-  sed "s#https://$KRONIQ/#https://$HOST/#g" "$REPO/fhir-conf/$f" > local/fhir-conf/$f
+  sed -e "s#https://$KRONIQ/stage-onauth/#https://$HOST/onauth/#g" -e "s#https://$KRONIQ/#https://$HOST/#g" \
+      "$REPO/fhir-conf/$f" > local/fhir-conf/$f
 done
 
 # 3) onAuth: configuration (reverse proxy host) and realm smart (redirect URIs on stage.testing.eu, patient context
@@ -38,6 +39,7 @@ rm -rf local/onauth/conf/realms
 mkdir -p local/onauth/conf/realms
 cp -r "$ONAUTH_DIR/conf/realms/smart" local/onauth/conf/realms/smart
 sed -e "s#$KRONIQ#$HOST#g" \
+    -e 's#"stage-onauth/api"#"onauth/api"#' \
     -e "s#^\(\s*\)init = .*#\1init = false#" \
     "$ONAUTH_DIR/conf/application-matrix.conf" > local/onauth/conf/application-testing.conf
 python - "$HOST" "$KRONIQ" <<'EOF'
@@ -46,11 +48,13 @@ host, kroniq = sys.argv[1], sys.argv[2]
 for p in pathlib.Path('local/onauth/conf/realms/smart/clients').glob('*.json'):
     client = json.loads(p.read_text(encoding='utf-8'))
     if 'redirect_uris' in client:
-        uris = [u.replace(f'https://{kroniq}/', f'https://{host}/') for u in client['redirect_uris']]
+        uris = [u.replace(f'https://{kroniq}/smart-apps/dashboard/', f'https://{host}/')
+                 .replace(f'https://{kroniq}/smart-apps/', f'https://{host}/')
+                 .replace(f'https://{kroniq}/', f'https://{host}/') for u in client['redirect_uris']]
         if client.get('client_id') == 'smart-test':
-            # the callbacks of all the apps of the smart-apps image (docker/default.conf.template)
-            uris += [f'https://{host}/smart-apps/{app}/callback' for app in
-                     ('qrisk', 'qrisk3', 'score2', 'advance', 'acc_aha', 'risk-prediction', 'dashboard', 'shc-generator')]
+            # the callbacks of all the apps of the smart-apps image (docker/default.conf.template): /<app>/, the dashboard at /
+            uris += [f'https://{host}/callback'] + [f'https://{host}/{app}/callback' for app in
+                     ('qrisk', 'qrisk3', 'score2', 'advance', 'acc_aha', 'risk-prediction', 'shc-generator', 'demonstrator')]
         client['redirect_uris'] = list(dict.fromkeys(uris))
     resolution = client.get('smart_context_resolution')
     if resolution and 'fhirServerBaseUrl' in resolution:
@@ -110,7 +114,7 @@ source = '''  %s {
     paginationParam = "_page"
     auth {
       type = "client-credentials"
-      tokenEndpoint = "http://stage-onauth/stage-onauth/api/smart/token"
+      tokenEndpoint = "http://stage-onauth/onauth/api/smart/token"
       clientId = "stage-services"
       clientSecret = "%s"
       scopes = ["user/*.read"]

@@ -99,7 +99,7 @@ def decode_qr(data_url: str):
 
 
 class ShlServer:
-    """HTTP client of an SHL server; base = the public base URL (PUBLIC_BASE_URL), e.g. https://stage.testing.eu/stage-shl"""
+    """HTTP client of an SHL server; base = the public base URL (PUBLIC_BASE_URL), e.g. https://stage.testing.eu"""
 
     def __init__(self, base: str):
         self.base = base.rstrip('/')

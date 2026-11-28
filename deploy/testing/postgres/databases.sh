@@ -8,7 +8,7 @@
 # (local/postgres-<database>.secret), written by setup.sh. To add a service: a secret file, a mount and a line at the end.
 set -eu
 
-# PGHOST: the PostgreSQL container (deploy/testing: postgres; deploy/kroniq: stage-db)
+# PGHOST: the PostgreSQL container (deploy/testing: postgres; deploy/stage-srdc: stage-db)
 export PGHOST=${PGHOST:-postgres} PGUSER=postgres
 PGPASSWORD="$(cat /run/secrets/postgres)"
 export PGPASSWORD

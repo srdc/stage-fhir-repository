@@ -1,14 +1,14 @@
 # Local simulation of the STAGE server: https://stage.testing.eu
 
-The deployment of `deploy/kroniq` on one machine, under a test domain (127.0.0.1 `stage.testing.eu` in the hosts file),
-with the same paths, so the apps, onAuth and the repository behave as on https://kroniq.srdc.com.tr:
+The deployment of `deploy/stage-srdc` on one machine, under a test domain (127.0.0.1 `stage.testing.eu` in the hosts file),
+with the same paths, so the apps, onAuth and the repository behave as on https://stage.srdc.com.tr:
 
 | Path | Container |
 |---|---|
-| `/stage-fhir` (FHIR, CDS Hooks under `/stage-fhir/cds-hooks`) | stage-fhir (`stage/fhir-repository:testing`, database `stage`, also on 127.0.0.1:7702) |
-| `/stage-shl/shl` | SMART Health Links of stage-fhir (`<server>/shl`, links in the database's `shl_links`) |
-| `/stage-onauth` | onAuth (realm smart, database `stage_onauth`) |
-| `/smart-apps` | smart-apps (`/smart-apps/risk-prediction/`, `/qrisk3/`, `/dashboard/`) |
+| `/fhir` (FHIR, CDS Hooks under `/fhir/cds-hooks`) | stage-fhir (`stage/fhir-repository:testing`, database `stage`, also on 127.0.0.1:7702) |
+| `/shl` | SMART Health Links of stage-fhir (`<server>/shl`, links in the database's `shl_links`) |
+| `/onauth` | onAuth (realm smart, database `stage_onauth`) |
+| `/` | smart-apps: the dashboard at `/`, the apps at `/<app>/` (`/risk-prediction/`, `/qrisk3/`, ...) |
 
 MongoDB (`stage-testing-mongo`, 127.0.0.1:27117), PostgreSQL (`stage-testing-postgres`, 127.0.0.1:15432), Redis
 (`stage-testing-redis`) and the data are separate from any other local setup (volumes of the `stage-testing` project).
@@ -61,13 +61,13 @@ From the workspace (onFHIR and onfhir-cds installed first, see Build in the main
 # repository (FHIR + CDS)
 cd stage-fhir-repository && mvn package -DskipTests && docker build -t stage/fhir-repository:testing .
 # apps (Node 20; libraries first, then the apps as in build-docker.bat:
-#   npx ng build <app> --configuration production --base-href /smart-apps/<path>/ --deploy-url /smart-apps/<path>/
+#   npx ng build <app> --configuration production --base-href /<path>/ --deploy-url /<path>/ (dashboard: / and /)
 # for qrisk2 (path qrisk), qrisk3, advance, acc_aha, score (score2), shc-generator, risk-prediction, dashboard)
-# Git Bash: export MSYS_NO_PATHCONV=1 first, or it turns --base-href /smart-apps/... into C:/Program Files/Git/smart-apps/...
+# Git Bash: export MSYS_NO_PATHCONV=1 first, or it turns --base-href /<path>/ into C:/Program Files/Git/<path>/...
 # npm ci first (ng-smart-on-fhir comes from npm)
 cd smart-apps
 npx ng build cds-hooks && npx ng build ui-components && npx ng build common
-npx ng build risk-prediction --configuration production --base-href /smart-apps/risk-prediction/ --deploy-url /smart-apps/risk-prediction/
+npx ng build risk-prediction --configuration production --base-href /risk-prediction/ --deploy-url /risk-prediction/
 ...
 docker build -t srdc/smart-apps:testing -f ./docker/Dockerfile .
 # ML services
@@ -78,8 +78,7 @@ cd onfhir-feast && mvn package -DskipTests   # onfhir-feast-server/target/onfhir
 
 onAuth: built from the stage-onauth checkout, `cd stage-onauth && IMAGE=stage/onauth:testing ./build.sh` (builds
 onauth-server and onauth-manager from their checkouts first, see its README; `./build.sh image` when they are built
-already). Its entrypoint points onauth-manager's built-in `/onauth` paths to `/stage-onauth`; the nexus image of
-2026-10-06 does not, and its login page then redirects to `/onauth/onauth-manager/...`. Other
+already). It is served under `/onauth`, the path onauth-manager is built for. Other
 images via `.env` (`FHIR_IMAGE`, `SMART_APPS_IMAGE`, `ONAUTH_IMAGE`, `SHL_IMAGE` (the Node reference), `SHAP_CLIENT_IMAGE`,
 `FHIR_RAG_MED_IMAGE`).
 
@@ -93,7 +92,7 @@ docker compose up -d
 docker compose logs -f stage-fhir
 ```
 
-https://stage.testing.eu/smart-apps/risk-prediction/ (login "STAGE", users of realm smart).
+https://stage.testing.eu/risk-prediction/ (login "STAGE", users of realm smart).
 
 On the first start onAuth creates its realms and may stop with `Futures timed out after [10 seconds]` (its fixed
 start-up timeout; the container keeps running because of its own nginx): `docker restart stage-testing-onauth`, the
@@ -119,7 +118,7 @@ test patients (synthetic, HTEST tagged) into STAGE from `local/seed/` with a `st
 - the feature extraction patients of the `fhir-path-feature-extraction` checkout (`FEATURE_EXTRACTION_DIR`),
   read from there on every load: the WP7 storyboard patients `sb-p1`..`sb-p4` (one per model stratum), `wp6-test-complete`
   and the profiles `123456`..`523456`. They have no realm users: a clinician (anna_svensson) opens them. To also remove what a demo run added, use its
-  `storyboard_patients/reset_patients.py https://stage.testing.eu/stage-fhir --token <token>`.
+  `storyboard_patients/reset_patients.py https://stage.testing.eu/fhir --token <token>`.
 
 ```
 python seed.py load
@@ -140,9 +139,9 @@ Stop with `docker compose down` (add `-v` to delete the data).
 ## 4. Check
 
 ```
-curl -s https://stage.testing.eu/stage-fhir/metadata | head -c 100
-curl -s https://stage.testing.eu/stage-fhir/cds-hooks/cds-services | head -c 100
-curl -s https://stage.testing.eu/stage-onauth/api/smart/.well-known/openid-configuration | head -c 100
+curl -s https://stage.testing.eu/fhir/metadata | head -c 100
+curl -s https://stage.testing.eu/fhir/cds-hooks/cds-services | head -c 100
+curl -s https://stage.testing.eu/onauth/api/smart/.well-known/openid-configuration | head -c 100
 # onfhir-feast through its authenticated data source (about 30 s)
 docker exec stage-testing-nginx curl -s 'http://onfhir-feast:8085/onfhir-feast/api/DataSource/stageFhir/FeatureSet/stage_wp6_features/$retrieve-feature-values?subject=pa01&format=fhir' | head -c 100
 ```
@@ -153,5 +152,5 @@ SMART Health Links: the conformance tests in `shl-conformance/` (see its README)
 comparison, the former Node shl-server (`docker compose --profile shl-reference up -d node-shl`, at /node-shl):
 
 ```
-SHL_URL=https://stage.testing.eu/stage-shl SHL_REFERENCE_URL=https://stage.testing.eu/node-shl python -m pytest -q shl-conformance
+SHL_URL=https://stage.testing.eu SHL_REFERENCE_URL=https://stage.testing.eu/node-shl python -m pytest -q shl-conformance
 ```

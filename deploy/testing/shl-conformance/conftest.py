@@ -1,6 +1,6 @@
 """
 Configuration (environment variables):
-  SHL_URL            the server under test (its PUBLIC_BASE_URL), default https://stage.testing.eu/stage-shl
+  SHL_URL            the server under test (its PUBLIC_BASE_URL), default https://stage.testing.eu
   SHL_REFERENCE_URL  the Node shl-server to compare with (test_differential.py); skipped when not set
   SHL_CA_BUNDLE      CA file for TLS (default: the mkcert root of the local simulation)
   SHL_OWNER_TOKEN, SHL_OWNER_TOKEN_2
@@ -15,7 +15,7 @@ from shl import ShlServer
 
 @pytest.fixture(scope='session')
 def server() -> ShlServer:
-    return ShlServer(os.environ.get('SHL_URL', 'https://stage.testing.eu/stage-shl'))
+    return ShlServer(os.environ.get('SHL_URL', 'https://stage.testing.eu'))
 
 
 @pytest.fixture(scope='session')
