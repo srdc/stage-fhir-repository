@@ -469,6 +469,55 @@ object MLModelClient {
   }
 
   /**
+   * An input of the STAGE model (shap-client GET /models/stage/inputs): the range the model was trained on (values
+   * outside are clipped to it), the categories it knows, and the diseases whose model uses it
+   */
+  case class ModelInput(
+                         name: String,
+                         `type`: String,
+                         min: Option[Double] = None,
+                         max: Option[Double] = None,
+                         allowed_values: Option[List[String]] = None,
+                         unit: Option[String] = None,
+                         diseases: List[String] = Nil
+                       )
+
+  case class ModelInputs(stratum: Option[String], range_source: Option[String], inputs: List[ModelInput])
+
+  /**
+   * The STAGE model's inputs for the patient's stratum (sex 'male'/'female' and age in years), or for all strata when
+   * they are not known
+   */
+  def getInputs(sex: Option[String], age: Option[Double], mlServiceUrl: String = CdsConfig.mlServiceUrl)
+               (implicit system: ActorSystem, ec: ExecutionContext): Option[ModelInputs] = {
+    val query = (sex, age) match {
+      case (Some(s), Some(a)) => Uri.Query("sex" -> s, "age" -> a.toString)
+      case _ => Uri.Query.Empty
+    }
+    val httpRequest = HttpRequest(
+      method = HttpMethods.GET,
+      uri = Uri(s"$mlServiceUrl/models/$StageModel/inputs").withQuery(query)
+    )
+    try {
+      val response = Await.result(Http().singleRequest(httpRequest), 10.seconds)
+      val body = Await.result(Unmarshal(response.entity).to[String], 10.seconds)
+      response.status match {
+        case StatusCodes.OK =>
+          val inputs = parse(body).extract[ModelInputs]
+          println(s"[ML Model] Model inputs (${inputs.inputs.length}) for stratum ${inputs.stratum.getOrElse("all")}")
+          Some(inputs)
+        case status =>
+          println(s"[ML Model] Failed to get model inputs (${status.intValue()}): $body")
+          None
+      }
+    } catch {
+      case ex: Exception =>
+        println(s"[ML Model] Exception getting model inputs: ${ex.getMessage}")
+        None
+    }
+  }
+
+  /**
    * Convert a single DiseasePrediction to a simple Map (for easy serialization)
    */
   def predictionToMap(prediction: DiseasePrediction): Map[String, Any] = {

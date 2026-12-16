@@ -19,6 +19,9 @@ object CdsConfig {
 
   /** Bundles Path */
   lazy val bundlesPath: Option[String] = Try(config.getString("app.kroniq-bundles-path")).toOption
+  // STAGE model input -> risk questionnaire linkId (scripts/generate_model_input_links.py)
+  lazy val riskPredictionModelInputsPath: String = Try(config.getString("app.risk-prediction-model-inputs-path"))
+    .getOrElse("./cds-conf/risk-prediction/questionnaire-model-inputs.json")
   lazy val valueSetsPath: Option[String] = Try(config.getString("app.kroniq-valuesets-path")).toOption
 
   var cdsServiceDefinitions: Map[String, CdsServiceDefinition] = Map.empty
