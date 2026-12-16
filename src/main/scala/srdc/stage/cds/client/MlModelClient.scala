@@ -479,6 +479,7 @@ object MLModelClient {
                          max: Option[Double] = None,
                          allowed_values: Option[List[String]] = None,
                          unit: Option[String] = None,
+                         category: Option[String] = None,
                          diseases: List[String] = Nil
                        )
 

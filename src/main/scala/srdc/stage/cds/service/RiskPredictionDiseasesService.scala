@@ -33,7 +33,9 @@ import scala.util.{Try, Using}
  *
  * Response: one card whose 'detail' is a JSON document
  * {"source": ..., "diseases": [{"id", "name", "group"}],
- *  "inputs": {"stratum", "rangeSource", "questions": {linkId: {"input", "unit", "min", "max", "diseases"}}}}
+ *  "inputs": {"stratum", "rangeSource", "questions": {linkId: {"input", "unit", "min", "max", "diseases", "category", "level"}}}}
+ * ('level': "suggested" for lab results that are often not at hand at the visit, see SuggestedCategories;
+ * "required" for the rest)
  * ('inputs' is missing when the ML service does not describe its inputs).
  */
 class RiskPredictionDiseasesService(cdsServiceContext: CdsServiceContext) extends BaseCdsService(cdsServiceContext) {
@@ -70,8 +72,10 @@ class RiskPredictionDiseasesService(cdsServiceContext: CdsServiceContext) extend
     } yield {
       val questions = modelInputs.inputs.flatMap { input =>
         links.get(input.name).map { linkId =>
-          linkId -> (Map[String, Any]("input" -> input.name, "type" -> input.`type`, "diseases" -> input.diseases) ++
-            input.min.map("min" -> _) ++ input.max.map("max" -> _) ++ input.unit.map("unit" -> _))
+          linkId -> (Map[String, Any]("input" -> input.name, "type" -> input.`type`, "diseases" -> input.diseases,
+            "level" -> RiskPredictionDiseasesService.inputLevel(input.category)) ++
+            input.min.map("min" -> _) ++ input.max.map("max" -> _) ++ input.unit.map("unit" -> _) ++
+            input.category.map("category" -> _))
         }
       }.toMap
       Map[String, Any]("questions" -> questions) ++
@@ -101,6 +105,15 @@ class RiskPredictionDiseasesService(cdsServiceContext: CdsServiceContext) extend
 
 object RiskPredictionDiseasesService {
   implicit private val formats: DefaultFormats.type = DefaultFormats
+
+  /**
+   * UB feature categories of lab results: often not available at the visit and the model imputes them, so the form
+   * suggests them rather than requiring them
+   */
+  val SuggestedCategories: Set[String] = Set("blood_marker", "urinalysis", "spirometry")
+
+  def inputLevel(category: Option[String]): String =
+    if (category.exists(SuggestedCategories.contains)) "suggested" else "required"
 
   /** STAGE model input name -> questionnaire linkId (read once; None if the file is missing or invalid) */
   lazy val questionLinks: Option[Map[String, String]] =
