@@ -2,7 +2,7 @@
   "resourceType": "Questionnaire",
   "id": "stage_wp6_features",
   "url": "https://stage-healthy-aging.eu/feature-sets/stage_wp6_features",
-  "version": "1.1",
+  "version": "1.3",
   "name": "stage_wp6_features",
   "title": "STAGE WP6 features (human-facing questionnaire, prefilled from EHR)",
   "status": "draft",
@@ -41,7 +41,7 @@
         {
           "linkId": "21003",
           "text": "Age",
-          "type": "decimal",
+          "type": "integer",
           "required": false,
           "repeats": false
         },
@@ -62,20 +62,6 @@
         {
           "linkId": "30290",
           "text": "High light scatter reticulocyte percentage (%)",
-          "type": "decimal",
-          "required": false,
-          "repeats": false
-        },
-        {
-          "linkId": "864",
-          "text": "Days walking (d/wk)",
-          "type": "decimal",
-          "required": false,
-          "repeats": false
-        },
-        {
-          "linkId": "874",
-          "text": "Duration walking (min/d)",
           "type": "decimal",
           "required": false,
           "repeats": false
@@ -1207,32 +1193,127 @@
       "repeats": false,
       "item": [
         {
-          "linkId": "884",
-          "text": "Days moderate activity",
-          "type": "decimal",
+          "linkId": "864",
+          "text": "Thinking of the past four weeks, in a typical week, on how many days did you walk for at least 10 minutes continuously? Include walking for work, travel and leisure.",
+          "type": "integer",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueInteger": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueInteger": 7
+            }
+          ]
+        },
+        {
+          "linkId": "874",
+          "text": "On a typical day when you walked, how many minutes did you usually spend walking?",
+          "type": "integer",
+          "required": false,
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueInteger": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueInteger": 1440
+            }
+          ],
+          "enableWhen": [
+            {
+              "question": "864",
+              "operator": ">",
+              "answerInteger": 0
+            }
+          ]
+        },
+        {
+          "linkId": "884",
+          "text": "Thinking of the past four weeks, in a typical week, on how many days did you do moderate activity for at least 10 minutes continuously? Examples: carrying light loads or cycling at normal pace. Exclude walking; include work, travel, home and leisure activity.",
+          "type": "integer",
+          "required": false,
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueInteger": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueInteger": 7
+            }
+          ]
         },
         {
           "linkId": "894",
-          "text": "Duration moderate activity",
-          "type": "decimal",
+          "text": "On a typical day when you did moderate activity, how many minutes did you usually spend doing it?",
+          "type": "integer",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueInteger": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueInteger": 1440
+            }
+          ],
+          "enableWhen": [
+            {
+              "question": "884",
+              "operator": ">",
+              "answerInteger": 0
+            }
+          ]
         },
         {
           "linkId": "904",
-          "text": "Days vigorous activity",
-          "type": "decimal",
+          "text": "Thinking of the past four weeks, in a typical week, on how many days did you do vigorous activity for at least 10 minutes continuously? Examples: fast cycling, aerobics or heavy lifting; activity that makes you sweat or breathe hard. Include work, travel, home and leisure.",
+          "type": "integer",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueInteger": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueInteger": 7
+            }
+          ]
         },
         {
           "linkId": "914",
-          "text": "Duration vigorous activity",
-          "type": "decimal",
+          "text": "On a typical day when you did vigorous activity, how many minutes did you usually spend doing it?",
+          "type": "integer",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueInteger": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueInteger": 1440
+            }
+          ],
+          "enableWhen": [
+            {
+              "question": "904",
+              "operator": ">",
+              "answerInteger": 0
+            }
+          ]
         }
       ]
     },
