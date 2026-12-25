@@ -2,11 +2,11 @@
   "resourceType": "Questionnaire",
   "id": "stage_wp6_features",
   "url": "https://stage-healthy-aging.eu/feature-sets/stage_wp6_features",
-  "version": "1.1",
+  "version": "1.2",
   "name": "stage_wp6_features",
   "title": "STAGE WP6 features (human-facing questionnaire, prefilled from EHR)",
   "status": "draft",
-  "purpose": "Generated from fhir-feature-mapping-v3.xlsx by generate_stage_wp6_v3.py. Prefills the stage_wp6_features Questionnaire from Patient/Observation/Condition/FamilyMemberHistory resources and previously-saved external questionnaire responses (WHO-5/HDI-1..4/PHQ-2). The user reviews/edits/completes the prefilled answers before saving; stage_wp6_model_features (hop 2) then reads back the saved response.",
+  "purpose": "Generated from fhir-feature-mapping.xlsx by generate_stage_wp6_v3.py. Prefills the stage_wp6_features Questionnaire from Patient/Observation/Condition/FamilyMemberHistory resources and previously-saved external questionnaire responses (WHO-5/HDI-1..4/PHQ-2). The user reviews/edits/completes the prefilled answers before saving; stage_wp6_model_features (hop 2) then reads back the saved response.",
   "item": [
     {
       "linkId": "patient_demographics",
@@ -218,6 +218,13 @@
                 "code": "N",
                 "display": "No"
               }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/snoringMapping",
+                "code": "U",
+                "display": "Unknown"
+              }
             }
           ]
         },
@@ -238,6 +245,1928 @@
         {
           "linkId": "1588",
           "text": "Average weekly beer plus cider intake (/wk)",
+          "type": "decimal",
+          "required": false,
+          "repeats": false
+        },
+        {
+          "linkId": "2080",
+          "text": "Frequency of tiredness",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/tirednessMapping",
+                "code": "A0",
+                "display": "Not at all"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/tirednessMapping",
+                "code": "A1",
+                "display": "Several days"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/tirednessMapping",
+                "code": "A2",
+                "display": "More than half the days"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/tirednessMapping",
+                "code": "A3",
+                "display": "Nearly every day"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "1050",
+          "text": "Summer time outdoors (h/d)",
+          "type": "decimal",
+          "required": false,
+          "repeats": false
+        },
+        {
+          "linkId": "1090",
+          "text": "Time spent driving (h/d)",
+          "type": "decimal",
+          "required": false,
+          "repeats": false
+        },
+        {
+          "linkId": "1070",
+          "text": "Time spent watching television (h/d)",
+          "type": "decimal",
+          "required": false,
+          "repeats": false
+        },
+        {
+          "linkId": "2110",
+          "text": "Able to confide",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/ableToConfideMapping",
+                "code": "A0",
+                "display": "Never or almost never"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/ableToConfideMapping",
+                "code": "A1",
+                "display": "Once every few months"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/ableToConfideMapping",
+                "code": "A2",
+                "display": "About once a month"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/ableToConfideMapping",
+                "code": "A3",
+                "display": "About once a week"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/ableToConfideMapping",
+                "code": "A4",
+                "display": "2-4 times a week"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/ableToConfideMapping",
+                "code": "A5",
+                "display": "Almost daily"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "1180",
+          "text": "Chronotype",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/chronotypeMapping",
+                "code": "A0",
+                "display": "Definitely an 'evening' person"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/chronotypeMapping",
+                "code": "A1",
+                "display": "More an 'evening' than a 'morning' person"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/chronotypeMapping",
+                "code": "A2",
+                "display": "More a 'morning' than 'evening' person"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/chronotypeMapping",
+                "code": "A3",
+                "display": "Definitely a 'morning' person"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "1140",
+          "text": "Difference phone use",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/phoneUseDifferenceMapping",
+                "code": "A0",
+                "display": "Yes, use is now less frequent"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/phoneUseDifferenceMapping",
+                "code": "A1",
+                "display": "No"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/phoneUseDifferenceMapping",
+                "code": "A2",
+                "display": "Yes, use is now more frequent"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "1299",
+          "text": "Raw vegetable intake ({tbsp}/d)",
+          "type": "decimal",
+          "required": false,
+          "repeats": false
+        },
+        {
+          "linkId": "1080",
+          "text": "Time spent using computer (h/d)",
+          "type": "decimal",
+          "required": false,
+          "repeats": false
+        },
+        {
+          "linkId": "1120",
+          "text": "Weekly phone use",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/weeklyPhoneUseMapping",
+                "code": "A0",
+                "display": "Less than 5mins"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/weeklyPhoneUseMapping",
+                "code": "A1",
+                "display": "5-29 mins"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/weeklyPhoneUseMapping",
+                "code": "A2",
+                "display": "30-59 mins"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/weeklyPhoneUseMapping",
+                "code": "A3",
+                "display": "1-3 hours"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/weeklyPhoneUseMapping",
+                "code": "A4",
+                "display": "4-6 hours"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/weeklyPhoneUseMapping",
+                "code": "A5",
+                "display": "More than 6 hours"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "1060",
+          "text": "Winter time outdoors (h/d)",
+          "type": "decimal",
+          "required": false,
+          "repeats": false
+        },
+        {
+          "linkId": "1548",
+          "text": "Variation in diet",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/dietVariationMapping",
+                "code": "A0",
+                "display": "Never/rarely"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/dietVariationMapping",
+                "code": "A1",
+                "display": "Sometimes"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/dietVariationMapping",
+                "code": "A2",
+                "display": "Often"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "1031",
+          "text": "Friend/family visits",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/friendFamilyVisitsMapping",
+                "code": "A0",
+                "display": "No friends/family outside household"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/friendFamilyVisitsMapping",
+                "code": "A1",
+                "display": "Never or almost never"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/friendFamilyVisitsMapping",
+                "code": "A2",
+                "display": "Once every few months"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/friendFamilyVisitsMapping",
+                "code": "A3",
+                "display": "About once a month"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/friendFamilyVisitsMapping",
+                "code": "A4",
+                "display": "About once a week"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/friendFamilyVisitsMapping",
+                "code": "A5",
+                "display": "2-4 times a week"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/friendFamilyVisitsMapping",
+                "code": "A6",
+                "display": "Almost daily"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "1558",
+          "text": "Alcohol intake frequency",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/alcoholFrequencyMapping",
+                "code": "A0",
+                "display": "Never"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/alcoholFrequencyMapping",
+                "code": "A1",
+                "display": "Special occasions only"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/alcoholFrequencyMapping",
+                "code": "A2",
+                "display": "One to three times a month"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/alcoholFrequencyMapping",
+                "code": "A3",
+                "display": "Once or twice a week"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/alcoholFrequencyMapping",
+                "code": "A4",
+                "display": "Three or four times a week"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/alcoholFrequencyMapping",
+                "code": "A5",
+                "display": "Daily or almost daily"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "1110",
+          "text": "Length phone use",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/phoneUseDurationMapping",
+                "code": "A0",
+                "display": "Never used mobile phone at least once per week"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/phoneUseDurationMapping",
+                "code": "A1",
+                "display": "One year or less"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/phoneUseDurationMapping",
+                "code": "A2",
+                "display": "Two to four years"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/phoneUseDurationMapping",
+                "code": "A3",
+                "display": "Five to eight years"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/phoneUseDurationMapping",
+                "code": "A4",
+                "display": "More than eight years"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "1319",
+          "text": "Dried fruit intake ({pieces}/d)",
+          "type": "decimal",
+          "required": false,
+          "repeats": false
+        },
+        {
+          "linkId": "2267",
+          "text": "Sun protection",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/sunProtectionMapping",
+                "code": "A0",
+                "display": "Never/rarely"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/sunProtectionMapping",
+                "code": "A1",
+                "display": "Sometimes"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/sunProtectionMapping",
+                "code": "A2",
+                "display": "Most of the time"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/sunProtectionMapping",
+                "code": "A3",
+                "display": "Always"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "1598",
+          "text": "Average weekly spirits intake ({measures}/wk)",
+          "type": "decimal",
+          "required": false,
+          "repeats": false
+        },
+        {
+          "linkId": "924",
+          "text": "Usual walking pace",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/walkingPaceMapping",
+                "code": "Steady average pace",
+                "display": "Steady average pace"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/walkingPaceMapping",
+                "code": "Brisk pace",
+                "display": "Brisk pace"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/walkingPaceMapping",
+                "code": "Slow pace",
+                "display": "Slow pace"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/walkingPaceMapping",
+                "code": "Unknown",
+                "display": "Unknown"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "2060",
+          "text": "Frequency of unenthusiasm",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/unenthusiasmMapping",
+                "code": "A0",
+                "display": "Not at all"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/unenthusiasmMapping",
+                "code": "A1",
+                "display": "Several days"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/unenthusiasmMapping",
+                "code": "A2",
+                "display": "More than half the days"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/unenthusiasmMapping",
+                "code": "A3",
+                "display": "Nearly every day"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "6142",
+          "text": "Employment status",
+          "type": "choice",
+          "required": false,
+          "repeats": true,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/employmentStatusMapping",
+                "code": "A0",
+                "display": "In paid employment or self-employed"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/employmentStatusMapping",
+                "code": "A1",
+                "display": "Retired"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/employmentStatusMapping",
+                "code": "A2",
+                "display": "Unable to work because of sickness or disability"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/employmentStatusMapping",
+                "code": "A3",
+                "display": "Unemployed"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/employmentStatusMapping",
+                "code": "A4",
+                "display": "Full or part-time student"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/employmentStatusMapping",
+                "code": "A5",
+                "display": "Looking after home and/or family"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/employmentStatusMapping",
+                "code": "A6",
+                "display": "Doing unpaid or voluntary work"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/employmentStatusMapping",
+                "code": "A7",
+                "display": "None of the above"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "1200",
+          "text": "Sleeplessness",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/sleeplessnessMapping",
+                "code": "A0",
+                "display": "Never/rarely"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/sleeplessnessMapping",
+                "code": "A1",
+                "display": "Sometimes"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/sleeplessnessMapping",
+                "code": "A2",
+                "display": "Usually"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/sleeplessnessMapping",
+                "code": "A3",
+                "display": "All of the time"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "1478",
+          "text": "Salt added to food",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/saltAddedMapping",
+                "code": "A0",
+                "display": "Never/rarely"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/saltAddedMapping",
+                "code": "A1",
+                "display": "Sometimes"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/saltAddedMapping",
+                "code": "A2",
+                "display": "Usually"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/saltAddedMapping",
+                "code": "A3",
+                "display": "Always"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "845",
+          "text": "Age completed full-time education (a)",
+          "type": "decimal",
+          "required": false,
+          "repeats": false
+        },
+        {
+          "linkId": "1249",
+          "text": "Past tobacco smoking",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/pastSmokingMapping",
+                "code": "I have never smoked",
+                "display": "I have never smoked"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/pastSmokingMapping",
+                "code": "Just tried once or twice",
+                "display": "Just tried once or twice"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/pastSmokingMapping",
+                "code": "Smoked occasionally",
+                "display": "Smoked occasionally"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/pastSmokingMapping",
+                "code": "Smoked on most or all days",
+                "display": "Smoked on most or all days"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/pastSmokingMapping",
+                "code": "Unknown",
+                "display": "Unknown"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "2010",
+          "text": "Nerves",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/nervesMapping",
+                "code": "No",
+                "display": "No"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/nervesMapping",
+                "code": "Unknown",
+                "display": "Unknown"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/nervesMapping",
+                "code": "Yes",
+                "display": "Yes"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "1339",
+          "text": "Non-oily fish intake",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/nonOilyFishIntakeMapping",
+                "code": "A0",
+                "display": "Never"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/nonOilyFishIntakeMapping",
+                "code": "A1",
+                "display": "Less than once a week"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/nonOilyFishIntakeMapping",
+                "code": "A2",
+                "display": "Once a week"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/nonOilyFishIntakeMapping",
+                "code": "A3",
+                "display": "2-4 times a week"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/nonOilyFishIntakeMapping",
+                "code": "A4",
+                "display": "5-6 times a week"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/nonOilyFishIntakeMapping",
+                "code": "A5",
+                "display": "Once or more daily"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "6160",
+          "text": "Leisure/social activities",
+          "type": "choice",
+          "required": false,
+          "repeats": true,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/leisureMapping",
+                "code": "Sports club or gym",
+                "display": "Sports club or gym"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/leisureMapping",
+                "code": "Pub or social club",
+                "display": "Pub or social club"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/leisureMapping",
+                "code": "Religious group",
+                "display": "Religious group"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/leisureMapping",
+                "code": "Adult education class",
+                "display": "Adult education class"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/leisureMapping",
+                "code": "Other group activity",
+                "display": "Other group activity"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/leisureMapping",
+                "code": "None of the above",
+                "display": "None of the above"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/leisureMapping",
+                "code": "Prefer not to answer",
+                "display": "Prefer not to answer"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "1220",
+          "text": "Daytime dozing",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/daytimeDozingMapping",
+                "code": "A0",
+                "display": "Never/rarely"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/daytimeDozingMapping",
+                "code": "A1",
+                "display": "Sometimes"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/daytimeDozingMapping",
+                "code": "A2",
+                "display": "Often"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/daytimeDozingMapping",
+                "code": "A3",
+                "display": "All of the time"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "1920",
+          "text": "Mood swings",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/moodSwingsMapping",
+                "code": "No",
+                "display": "No"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/moodSwingsMapping",
+                "code": "Unknown",
+                "display": "Unknown"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/moodSwingsMapping",
+                "code": "Yes",
+                "display": "Yes"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "1379",
+          "text": "Lamb intake",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/lambIntakeMapping",
+                "code": "A0",
+                "display": "Never"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/lambIntakeMapping",
+                "code": "A1",
+                "display": "Less than once a week"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/lambIntakeMapping",
+                "code": "A2",
+                "display": "Once a week"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/lambIntakeMapping",
+                "code": "A3",
+                "display": "2-4 times a week"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/lambIntakeMapping",
+                "code": "A4",
+                "display": "5-6 times a week"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/lambIntakeMapping",
+                "code": "A5",
+                "display": "Once or more daily"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "680",
+          "text": "Accommodation own/rent",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/accommodationTenureMapping",
+                "code": "Owner",
+                "display": "Owner"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/accommodationTenureMapping",
+                "code": "Other",
+                "display": "Other"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/accommodationTenureMapping",
+                "code": "Renter",
+                "display": "Renter"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/accommodationTenureMapping",
+                "code": "Unknown",
+                "display": "Unknown"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "2020",
+          "text": "Loneliness",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/lonelinessMapping",
+                "code": "No",
+                "display": "No"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/lonelinessMapping",
+                "code": "Unknown",
+                "display": "Unknown"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/lonelinessMapping",
+                "code": "Yes",
+                "display": "Yes"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "1389",
+          "text": "Pork intake",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/porkIntakeMapping",
+                "code": "A0",
+                "display": "Never"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/porkIntakeMapping",
+                "code": "A1",
+                "display": "Less than once a week"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/porkIntakeMapping",
+                "code": "A2",
+                "display": "Once a week"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/porkIntakeMapping",
+                "code": "A3",
+                "display": "2-4 times a week"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/porkIntakeMapping",
+                "code": "A4",
+                "display": "5-6 times a week"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/porkIntakeMapping",
+                "code": "A5",
+                "display": "Once or more daily"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "2277",
+          "text": "Sunlamp use",
+          "type": "decimal",
+          "required": false,
+          "repeats": false
+        },
+        {
+          "linkId": "1190",
+          "text": "Day nap",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/dayNapMapping",
+                "code": "A0",
+                "display": "Never/rarely"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/dayNapMapping",
+                "code": "A1",
+                "display": "Sometimes"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/dayNapMapping",
+                "code": "A2",
+                "display": "Usually"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "1970",
+          "text": "Nervous feelings",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/nervousFeelingsMapping",
+                "code": "No",
+                "display": "No"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/nervousFeelingsMapping",
+                "code": "Unknown",
+                "display": "Unknown"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/nervousFeelingsMapping",
+                "code": "Yes",
+                "display": "Yes"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "670",
+          "text": "Accommodation type",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/accommodationTypeMapping",
+                "code": "House",
+                "display": "House"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/accommodationTypeMapping",
+                "code": "Flat",
+                "display": "Flat"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/accommodationTypeMapping",
+                "code": "Institutional",
+                "display": "Institutional"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/accommodationTypeMapping",
+                "code": "Other",
+                "display": "Other"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/accommodationTypeMapping",
+                "code": "Unknown",
+                "display": "Unknown"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "21000",
+          "text": "Ethnic background",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/ethnicBackgroundMapping",
+                "code": "White_British",
+                "display": "White_British"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/ethnicBackgroundMapping",
+                "code": "Asian",
+                "display": "Asian"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/ethnicBackgroundMapping",
+                "code": "Black",
+                "display": "Black"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/ethnicBackgroundMapping",
+                "code": "Mixed",
+                "display": "Mixed"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/ethnicBackgroundMapping",
+                "code": "Other",
+                "display": "Other"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/ethnicBackgroundMapping",
+                "code": "White_Other",
+                "display": "White_Other"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "4609",
+          "text": "Longest period of depression",
+          "type": "decimal",
+          "required": false,
+          "repeats": false
+        },
+        {
+          "linkId": "1950",
+          "text": "Sensitivity",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/sensitivityMapping",
+                "code": "No",
+                "display": "No"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/sensitivityMapping",
+                "code": "Unknown",
+                "display": "Unknown"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/sensitivityMapping",
+                "code": "Yes",
+                "display": "Yes"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "1787",
+          "text": "Maternal smoking around birth",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/maternalSmokingMapping",
+                "code": "No",
+                "display": "No"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/maternalSmokingMapping",
+                "code": "Unknown",
+                "display": "Unknown"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/maternalSmokingMapping",
+                "code": "Yes",
+                "display": "Yes"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "6138",
+          "text": "Qualifications",
+          "type": "choice",
+          "required": false,
+          "repeats": true,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/qualificationMapping",
+                "code": "A0",
+                "display": "College or University degree"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/qualificationMapping",
+                "code": "A1",
+                "display": "A levels/AS levels or equivalent"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/qualificationMapping",
+                "code": "A2",
+                "display": "O levels/GCSEs or equivalent"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/qualificationMapping",
+                "code": "A3",
+                "display": "CSEs or equivalent"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/qualificationMapping",
+                "code": "A4",
+                "display": "NVQ or HND or HNC or equivalent"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/qualificationMapping",
+                "code": "A5",
+                "display": "Other professional qualifications eg: nursing, teaching"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/qualificationMapping",
+                "code": "A6",
+                "display": "None of the above"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "1767",
+          "text": "Adopted as a child",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/adoptedAsChildMapping",
+                "code": "No",
+                "display": "No"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/adoptedAsChildMapping",
+                "code": "Unknown",
+                "display": "Unknown"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/adoptedAsChildMapping",
+                "code": "Yes",
+                "display": "Yes"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "1608",
+          "text": "Average weekly fortified wine intake ({glasses}/wk)",
+          "type": "decimal",
+          "required": false,
+          "repeats": false
+        },
+        {
+          "linkId": "1448",
+          "text": "Bread type",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/breadTypeMapping",
+                "code": "White",
+                "display": "White"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/breadTypeMapping",
+                "code": "Brown",
+                "display": "Brown"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/breadTypeMapping",
+                "code": "None",
+                "display": "None"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/breadTypeMapping",
+                "code": "Other type of bread",
+                "display": "Other type of bread"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/breadTypeMapping",
+                "code": "Unknown",
+                "display": "Unknown"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/breadTypeMapping",
+                "code": "Wholemeal or wholegrain",
+                "display": "Wholemeal or wholegrain"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "1677",
+          "text": "Breastfed as a baby",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/breastfedMapping",
+                "code": "No",
+                "display": "No"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/breastfedMapping",
+                "code": "Unknown",
+                "display": "Unknown"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/breastfedMapping",
+                "code": "Yes",
+                "display": "Yes"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "1468",
+          "text": "Cereal type",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/cerealTypeMapping",
+                "code": "Other (e.g. Cornflakes, Frosties)",
+                "display": "Other (e.g. Cornflakes, Frosties)"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/cerealTypeMapping",
+                "code": "Biscuit cereal (e.g. Weetabix)",
+                "display": "Biscuit cereal (e.g. Weetabix)"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/cerealTypeMapping",
+                "code": "Bran cereal (e.g. All Bran, Branflakes)",
+                "display": "Bran cereal (e.g. All Bran, Branflakes)"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/cerealTypeMapping",
+                "code": "Muesli",
+                "display": "Muesli"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/cerealTypeMapping",
+                "code": "None",
+                "display": "None"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/cerealTypeMapping",
+                "code": "Oat cereal (e.g. Ready Brek, porridge)",
+                "display": "Oat cereal (e.g. Ready Brek, porridge)"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/cerealTypeMapping",
+                "code": "Unknown",
+                "display": "Unknown"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "1508",
+          "text": "Coffee type",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/coffeeTypeMapping",
+                "code": "Instant coffee",
+                "display": "Instant coffee"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/coffeeTypeMapping",
+                "code": "Decaffeinated coffee (any type)",
+                "display": "Decaffeinated coffee (any type)"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/coffeeTypeMapping",
+                "code": "Ground coffee (include espresso, filter etc)",
+                "display": "Ground coffee (include espresso, filter etc)"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/coffeeTypeMapping",
+                "code": "None",
+                "display": "None"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/coffeeTypeMapping",
+                "code": "Other type of coffee",
+                "display": "Other type of coffee"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/coffeeTypeMapping",
+                "code": "Unknown",
+                "display": "Unknown"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "2000",
+          "text": "Embarrassment",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/embarrassmentMapping",
+                "code": "No",
+                "display": "No"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/embarrassmentMapping",
+                "code": "Unknown",
+                "display": "Unknown"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/embarrassmentMapping",
+                "code": "Yes",
+                "display": "Yes"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "2030",
+          "text": "Guilty feelings",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/guiltyFeelingsMapping",
+                "code": "No",
+                "display": "No"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/guiltyFeelingsMapping",
+                "code": "Unknown",
+                "display": "Unknown"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/guiltyFeelingsMapping",
+                "code": "Yes",
+                "display": "Yes"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "1940",
+          "text": "Irritability",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/irritabilityMapping",
+                "code": "No",
+                "display": "No"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/irritabilityMapping",
+                "code": "Unknown",
+                "display": "Unknown"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/irritabilityMapping",
+                "code": "Yes",
+                "display": "Yes"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "1418",
+          "text": "Milk type",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/milkTypeMapping",
+                "code": "Low-fat",
+                "display": "Low-fat"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/milkTypeMapping",
+                "code": "Full-fat",
+                "display": "Full-fat"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/milkTypeMapping",
+                "code": "None/Other",
+                "display": "None/Other"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/milkTypeMapping",
+                "code": "Plant-based",
+                "display": "Plant-based"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/milkTypeMapping",
+                "code": "Unknown",
+                "display": "Unknown"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "4620",
+          "text": "Number of depression episodes ({count})",
+          "type": "decimal",
+          "required": false,
+          "repeats": false
+        },
+        {
+          "linkId": "2237",
+          "text": "Plays computer games",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/computerGamesMapping",
+                "code": "A0",
+                "display": "Never/rarely"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/computerGamesMapping",
+                "code": "A1",
+                "display": "Sometimes"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/computerGamesMapping",
+                "code": "A2",
+                "display": "Often"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "2040",
+          "text": "Risk taking",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/riskTakingMapping",
+                "code": "No",
+                "display": "No"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/riskTakingMapping",
+                "code": "Unknown",
+                "display": "Unknown"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/riskTakingMapping",
+                "code": "Yes",
+                "display": "Yes"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "1717",
+          "text": "Skin colour",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/skinColourMapping",
+                "code": "Fair",
+                "display": "Fair"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/skinColourMapping",
+                "code": "Black",
+                "display": "Black"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/skinColourMapping",
+                "code": "Brown",
+                "display": "Brown"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/skinColourMapping",
+                "code": "Dark olive",
+                "display": "Dark olive"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/skinColourMapping",
+                "code": "Light olive",
+                "display": "Light olive"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/skinColourMapping",
+                "code": "Unknown",
+                "display": "Unknown"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/skinColourMapping",
+                "code": "Very fair",
+                "display": "Very fair"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "2867",
+          "text": "Age started smoking in former smokers",
+          "type": "decimal",
+          "required": false,
+          "repeats": false
+        },
+        {
+          "linkId": "3436",
+          "text": "Age started smoking in current smokers",
+          "type": "decimal",
+          "required": false,
+          "repeats": false
+        },
+        {
+          "linkId": "2887",
+          "text": "Number of cigarettes previously smoked daily",
+          "type": "decimal",
+          "required": false,
+          "repeats": false
+        },
+        {
+          "linkId": "3456",
+          "text": "Number of cigarettes currently smoked daily",
           "type": "decimal",
           "required": false,
           "repeats": false
@@ -541,225 +2470,6 @@
       "repeats": false,
       "item": [
         {
-          "linkId": "20107_set",
-          "text": "Father illnesses",
-          "type": "choice",
-          "required": false,
-          "repeats": true,
-          "answerOption": [
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "G20",
-                "display": "Parkinson's disease"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "F32",
-                "display": "Depression"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "C34",
-                "display": "Lung Cancer"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "C18",
-                "display": "Bowel Cancer"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "C50",
-                "display": "Breast Cancer"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "I10",
-                "display": "High Blood Pressure"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "Z82.4",
-                "display": "Family history of ischaemic heart disease and other diseases of the circulatory system"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "I09",
-                "display": "Other rheumatic heart diseases"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "I11",
-                "display": "Hypertensive heart disease"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "I24",
-                "display": "Other acute ischaemic heart diseases"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "I25",
-                "display": "Chronic ischaemic heart disease"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "I27",
-                "display": "Other pulmonary heart diseases"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "I51",
-                "display": "Complications and ill-defined descriptions of heart disease"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "Z82.3",
-                "display": "Family history of stroke"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "I60",
-                "display": "Subarachnoid haemorrhage"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "I61",
-                "display": "Intracerebral haemorrhage"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "I62",
-                "display": "Other nontraumatic intracranial haemorrhage"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "I63",
-                "display": "Cerebral infarction"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "I64",
-                "display": "Stroke, not specified as haemorrhage or infarction"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "J41",
-                "display": "Simple and mucopurulent chronic bronchitis"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "J42",
-                "display": "Unspecified chronic bronchitis"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "J43",
-                "display": "Emphysema"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "G30",
-                "display": "Alzheimer disease"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "F03",
-                "display": "Unspecified dementia"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "Z83.3",
-                "display": "Family history of diabetes mellitus"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "E10",
-                "display": "Type 1 diabetes mellitus"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "E11",
-                "display": "Type 2 diabetes mellitus"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "E12",
-                "display": "Malnutrition-related diabetes mellitus"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "E13",
-                "display": "Other specified diabetes mellitus"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/sid/icd-10",
-                "code": "E14",
-                "display": "Unspecified diabetes mellitus"
-              }
-            }
-          ]
-        },
-        {
           "linkId": "20110_set",
           "text": "Mother illnesses",
           "type": "choice",
@@ -806,6 +2516,13 @@
                 "system": "http://hl7.org/fhir/sid/icd-10",
                 "code": "I10",
                 "display": "High Blood Pressure"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://hl7.org/fhir/sid/icd-10",
+                "code": "C61",
+                "display": "Prostate Cancer"
               }
             },
             {
@@ -1025,6 +2742,13 @@
                 "system": "http://hl7.org/fhir/sid/icd-10",
                 "code": "I10",
                 "display": "High Blood Pressure"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://hl7.org/fhir/sid/icd-10",
+                "code": "C61",
+                "display": "Prostate Cancer"
               }
             },
             {
@@ -1434,9 +3158,39 @@
         {
           "linkId": "1239_latest",
           "text": "Tobacco Smoking (current)",
-          "type": "boolean",
+          "type": "choice",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/currentSmokingMapping-values",
+                "code": "No",
+                "display": "No"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/currentSmokingMapping-values",
+                "code": "Yes, on most or all days",
+                "display": "Yes, on most or all days"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/currentSmokingMapping-values",
+                "code": "Only occasionally",
+                "display": "Only occasionally"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/currentSmokingMapping-values",
+                "code": "Unknown",
+                "display": "Unknown"
+              }
+            }
+          ]
         },
         {
           "linkId": "20117_latest",
@@ -1908,6 +3662,20 @@
           "type": "decimal",
           "required": false,
           "repeats": false
+        },
+        {
+          "linkId": "30300_latest",
+          "text": "High light scatter reticulocyte count (10*12/L)",
+          "type": "decimal",
+          "required": false,
+          "repeats": false
+        },
+        {
+          "linkId": "30160_latest",
+          "text": "Basophil count (10*9/L)",
+          "type": "decimal",
+          "required": false,
+          "repeats": false
         }
       ]
     },
@@ -1981,15 +3749,15 @@
             {
               "valueCoding": {
                 "system": "https://stage-healthy-aging.eu/ValueSet/miserablenessMapping-values",
-                "code": "No",
-                "display": "No"
+                "code": "Yes",
+                "display": "Yes"
               }
             },
             {
               "valueCoding": {
                 "system": "https://stage-healthy-aging.eu/ValueSet/miserablenessMapping-values",
-                "code": "Yes",
-                "display": "Yes"
+                "code": "No",
+                "display": "No"
               }
             },
             {
