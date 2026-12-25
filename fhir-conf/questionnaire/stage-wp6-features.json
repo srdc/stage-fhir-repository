@@ -2,7 +2,7 @@
   "resourceType": "Questionnaire",
   "id": "stage_wp6_features",
   "url": "https://stage-healthy-aging.eu/feature-sets/stage_wp6_features",
-  "version": "1.0",
+  "version": "1.1",
   "name": "stage_wp6_features",
   "title": "STAGE WP6 features (human-facing questionnaire, prefilled from EHR)",
   "status": "draft",
@@ -67,7 +67,7 @@
           "repeats": false
         },
         {
-          "linkId": "904",
+          "linkId": "864",
           "text": "Days walking (d/wk)",
           "type": "decimal",
           "required": false,
@@ -1207,7 +1207,7 @@
       "repeats": false,
       "item": [
         {
-          "linkId": "864",
+          "linkId": "884",
           "text": "Days moderate activity",
           "type": "decimal",
           "required": false,
@@ -1221,7 +1221,7 @@
           "repeats": false
         },
         {
-          "linkId": "884",
+          "linkId": "904",
           "text": "Days vigorous activity",
           "type": "decimal",
           "required": false,
