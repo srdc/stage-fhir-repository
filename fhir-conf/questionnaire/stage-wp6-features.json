@@ -2,7 +2,7 @@
   "resourceType": "Questionnaire",
   "id": "stage_wp6_features",
   "url": "https://stage-healthy-aging.eu/feature-sets/stage_wp6_features",
-  "version": "1.2",
+  "version": "1.4",
   "name": "stage_wp6_features",
   "title": "STAGE WP6 features (human-facing questionnaire, prefilled from EHR)",
   "status": "draft",
@@ -41,44 +41,66 @@
         {
           "linkId": "21003",
           "text": "Age",
-          "type": "decimal",
+          "type": "integer",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueInteger": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueInteger": 120
+            }
+          ]
         },
         {
           "linkId": "20015",
           "text": "Sitting height (cm)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "23127",
           "text": "Trunk fat percentage (%)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueDecimal": 100
+            }
+          ]
         },
         {
           "linkId": "30290",
           "text": "High light scatter reticulocyte percentage (%)",
           "type": "decimal",
           "required": false,
-          "repeats": false
-        },
-        {
-          "linkId": "864",
-          "text": "Days walking (d/wk)",
-          "type": "decimal",
-          "required": false,
-          "repeats": false
-        },
-        {
-          "linkId": "874",
-          "text": "Duration walking (min/d)",
-          "type": "decimal",
-          "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueDecimal": 100
+            }
+          ]
         },
         {
           "linkId": "2178",
@@ -233,21 +255,39 @@
           "text": "Average weekly red wine intake (/wk)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "1578",
           "text": "Average weekly champagne plus white wine intake (/wk)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "1588",
           "text": "Average weekly beer plus cider intake (/wk)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "2080",
@@ -291,21 +331,51 @@
           "text": "Summer time outdoors (h/d)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueDecimal": 24
+            }
+          ]
         },
         {
           "linkId": "1090",
           "text": "Time spent driving (h/d)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueDecimal": 24
+            }
+          ]
         },
         {
           "linkId": "1070",
           "text": "Time spent watching television (h/d)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueDecimal": 24
+            }
+          ]
         },
         {
           "linkId": "2110",
@@ -430,14 +500,30 @@
           "text": "Raw vegetable intake ({tbsp}/d)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "1080",
           "text": "Time spent using computer (h/d)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueDecimal": 24
+            }
+          ]
         },
         {
           "linkId": "1120",
@@ -495,7 +581,17 @@
           "text": "Winter time outdoors (h/d)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueDecimal": 24
+            }
+          ]
         },
         {
           "linkId": "1548",
@@ -685,7 +781,13 @@
           "text": "Dried fruit intake ({pieces}/d)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "2267",
@@ -729,7 +831,13 @@
           "text": "Average weekly spirits intake ({measures}/wk)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "924",
@@ -949,7 +1057,17 @@
           "text": "Age completed full-time education (a)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueDecimal": 120
+            }
+          ]
         },
         {
           "linkId": "1249",
@@ -1375,7 +1493,13 @@
           "text": "Sunlamp use",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "1190",
@@ -1537,7 +1661,13 @@
           "text": "Longest period of depression",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "1950",
@@ -1692,7 +1822,13 @@
           "text": "Average weekly fortified wine intake ({glasses}/wk)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "1448",
@@ -2023,7 +2159,13 @@
           "text": "Number of depression episodes ({count})",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "2237",
@@ -2148,28 +2290,60 @@
           "text": "Age started smoking in former smokers",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueDecimal": 120
+            }
+          ]
         },
         {
           "linkId": "3436",
           "text": "Age started smoking in current smokers",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueDecimal": 120
+            }
+          ]
         },
         {
           "linkId": "2887",
           "text": "Number of cigarettes previously smoked daily",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "3456",
           "text": "Number of cigarettes currently smoked daily",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         }
       ]
     },
@@ -2400,14 +2574,26 @@
           "text": "Cooked vegetable intake (/d)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "1309",
           "text": "Fresh fruit intake (/d)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "1428",
@@ -2451,14 +2637,26 @@
           "text": "Bread intake",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "1458",
           "text": "Cereal intake",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         }
       ]
     },
@@ -2924,43 +3122,6 @@
       ]
     },
     {
-      "linkId": "physical_activity_level",
-      "text": "Physical Activity Level",
-      "type": "group",
-      "required": false,
-      "repeats": false,
-      "item": [
-        {
-          "linkId": "884",
-          "text": "Days moderate activity",
-          "type": "decimal",
-          "required": false,
-          "repeats": false
-        },
-        {
-          "linkId": "894",
-          "text": "Duration moderate activity",
-          "type": "decimal",
-          "required": false,
-          "repeats": false
-        },
-        {
-          "linkId": "904",
-          "text": "Days vigorous activity",
-          "type": "decimal",
-          "required": false,
-          "repeats": false
-        },
-        {
-          "linkId": "914",
-          "text": "Duration vigorous activity",
-          "type": "decimal",
-          "required": false,
-          "repeats": false
-        }
-      ]
-    },
-    {
       "linkId": "diet_hdi1",
       "text": "Healthy Diet Index - Part 1 (dishes)",
       "type": "group",
@@ -2972,28 +3133,52 @@
           "text": "Oily fish intake (/d)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "1349",
           "text": "Processed meat intake (/d)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "1359",
           "text": "Poultry intake (/d)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "1369",
           "text": "Beef intake (/d)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         }
       ]
     },
@@ -3009,7 +3194,13 @@
           "text": "Body fat-free mass",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         }
       ]
     },
@@ -3025,98 +3216,190 @@
           "text": "Waist Circumference (cm)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "49_latest",
           "text": "Hip circumference (cm)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "50_latest",
           "text": "Standing height (cm)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "21002_latest",
           "text": "Weight (kg)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "21001_latest",
           "text": "BMI (kg/m2)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "23099_latest",
           "text": "Body fat % (%)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueDecimal": 100
+            }
+          ]
         },
         {
           "linkId": "74_latest",
           "text": "Fasting time (h)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueDecimal": 24
+            }
+          ]
         },
         {
           "linkId": "4080_latest",
           "text": "Systolic blood pressure (automated) (mm[Hg])",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "4079_latest",
           "text": "Diastolic blood pressure (automated) (mm[Hg])",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "93_latest",
           "text": "Systolic blood pressure, manual reading (mm[Hg])",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "94_latest",
           "text": "Diastolic blood pressure, manual reading (mm[Hg])",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "95_latest",
           "text": "Pulse rate (during BP measurement) (/min)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "46_latest",
           "text": "Hand grip strength (left) (kg)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "47_latest",
           "text": "Hand grip strength (right) (kg)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "20116_latest",
@@ -3234,448 +3517,876 @@
           "text": "Sleep duration (h)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueDecimal": 24
+            }
+          ]
         },
         {
           "linkId": "30690_latest",
           "text": "Cholesterol (mmol/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30760_latest",
           "text": "HDL cholesterol (mmol/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30780_latest",
           "text": "LDL direct (mmol/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30870_latest",
           "text": "Triglycerides (mmol/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30630_latest",
           "text": "Apolipoprotein A (g/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30640_latest",
           "text": "Apolipoprotein B (g/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30740_latest",
           "text": "Glucose (mmol/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30750_latest",
           "text": "HbA1c (mmol/mol)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30710_latest",
           "text": "C-reactive protein (mg/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30770_latest",
           "text": "IGF-1 (nmol/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30850_latest",
           "text": "Testosterone (nmol/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30500_latest",
           "text": "Microalbumin in urine (mg/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30510_latest",
           "text": "Creatinine in urine (umol/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30520_latest",
           "text": "Potassium in urine (mmol/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30530_latest",
           "text": "Sodium in urine (mmol/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30600_latest",
           "text": "Albumin (g/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30620_latest",
           "text": "Alanine aminotransferase (U/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30650_latest",
           "text": "Aspartate aminotransferase (U/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30660_latest",
           "text": "Direct bilirubin (umol/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30670_latest",
           "text": "Urea (mmol/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30680_latest",
           "text": "Calcium (mmol/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30700_latest",
           "text": "Creatinine (umol/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30720_latest",
           "text": "Cystatin C (mg/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30730_latest",
           "text": "Gamma glutamyltransferase (U/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30790_latest",
           "text": "Lipoprotein A (nmol/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30800_latest",
           "text": "Oestradiol (pmol/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30810_latest",
           "text": "Phosphate (mmol/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30830_latest",
           "text": "SHBG (nmol/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30840_latest",
           "text": "Total bilirubin (umol/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "102_latest",
           "text": "Pulse rate, automated reading (/min)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "3063_latest",
           "text": "Forced expiratory volume in 1-second (FEV1) (L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "3062_latest",
           "text": "Forced vital capacity (FVC) (L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30610_latest",
           "text": "Alkaline phosphatase (U/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30860_latest",
           "text": "Total protein (g/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30890_latest",
           "text": "Vitamin D (25-OH) (nmol/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30880_latest",
           "text": "Urate (umol/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30000_latest",
           "text": "White blood cell count (10*9/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30010_latest",
           "text": "Red blood cell count (10*12/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30020_latest",
           "text": "Haemoglobin concentration (g/dL)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30030_latest",
           "text": "Haematocrit percentage (%)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueDecimal": 100
+            }
+          ]
         },
         {
           "linkId": "30040_latest",
           "text": "Mean corpuscular volume (fL)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30050_latest",
           "text": "Mean corpuscular haemoglobin (pg)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30060_latest",
           "text": "Mean corpuscular haemoglobin concentration (g/dL)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30070_latest",
           "text": "Red blood cell distribution width (%)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueDecimal": 100
+            }
+          ]
         },
         {
           "linkId": "30080_latest",
           "text": "Platelet count (10*9/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30090_latest",
           "text": "Platelet crit (%)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueDecimal": 100
+            }
+          ]
         },
         {
           "linkId": "30100_latest",
           "text": "Mean platelet volume (fL)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30110_latest",
           "text": "Platelet distribution width (%)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueDecimal": 100
+            }
+          ]
         },
         {
           "linkId": "30120_latest",
           "text": "Lymphocyte count (10*9/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30130_latest",
           "text": "Monocyte count (10*9/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30140_latest",
           "text": "Neutrophil count (10*9/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30150_latest",
           "text": "Eosinophil count (10*9/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30180_latest",
           "text": "Lymphocyte percentage (%)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueDecimal": 100
+            }
+          ]
         },
         {
           "linkId": "30190_latest",
           "text": "Monocyte percentage (%)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueDecimal": 100
+            }
+          ]
         },
         {
           "linkId": "30210_latest",
           "text": "Eosinophil percentage (%)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueDecimal": 100
+            }
+          ]
         },
         {
           "linkId": "30220_latest",
           "text": "Basophil percentage (%)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueDecimal": 100
+            }
+          ]
         },
         {
           "linkId": "30240_latest",
           "text": "Reticulocyte percentage (%)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueDecimal": 100
+            }
+          ]
         },
         {
           "linkId": "30250_latest",
           "text": "Reticulocyte count (10*12/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30280_latest",
           "text": "Immature reticulocyte fraction (1)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueDecimal": 1
+            }
+          ]
         },
         {
           "linkId": "30260_latest",
           "text": "Mean reticulocyte volume (fL)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30270_latest",
           "text": "Mean sphered cell volume (fL)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30300_latest",
           "text": "High light scatter reticulocyte count (10*12/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "30160_latest",
           "text": "Basophil count (10*9/L)",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         }
       ]
     },
@@ -3691,7 +4402,13 @@
           "text": "Cheese intake",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         }
       ]
     },
@@ -3707,21 +4424,39 @@
           "text": "Tea intake",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "1498",
           "text": "Coffee intake",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "1528",
           "text": "Water intake",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         }
       ]
     },
@@ -3737,7 +4472,13 @@
           "text": "Getting up",
           "type": "decimal",
           "required": false,
-          "repeats": false
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueDecimal": 0
+            }
+          ]
         },
         {
           "linkId": "1930",
@@ -3766,6 +4507,138 @@
                 "code": "Unknown",
                 "display": "Unknown"
               }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "physical_activity_level",
+      "text": "Physical Activity Level",
+      "type": "group",
+      "required": false,
+      "repeats": false,
+      "item": [
+        {
+          "linkId": "864",
+          "text": "Thinking of the past four weeks, in a typical week, on how many days did you walk for at least 10 minutes continuously? Include walking for work, travel and leisure.",
+          "type": "integer",
+          "required": false,
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueInteger": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueInteger": 7
+            }
+          ]
+        },
+        {
+          "linkId": "874",
+          "text": "On a typical day when you walked, how many minutes did you usually spend walking?",
+          "type": "integer",
+          "required": false,
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueInteger": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueInteger": 1440
+            }
+          ],
+          "enableWhen": [
+            {
+              "question": "864",
+              "operator": ">",
+              "answerInteger": 0
+            }
+          ]
+        },
+        {
+          "linkId": "884",
+          "text": "Thinking of the past four weeks, in a typical week, on how many days did you do moderate activity for at least 10 minutes continuously? Examples: carrying light loads or cycling at normal pace. Exclude walking; include work, travel, home and leisure activity.",
+          "type": "integer",
+          "required": false,
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueInteger": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueInteger": 7
+            }
+          ]
+        },
+        {
+          "linkId": "894",
+          "text": "On a typical day when you did moderate activity, how many minutes did you usually spend doing it?",
+          "type": "integer",
+          "required": false,
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueInteger": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueInteger": 1440
+            }
+          ],
+          "enableWhen": [
+            {
+              "question": "884",
+              "operator": ">",
+              "answerInteger": 0
+            }
+          ]
+        },
+        {
+          "linkId": "904",
+          "text": "Thinking of the past four weeks, in a typical week, on how many days did you do vigorous activity for at least 10 minutes continuously? Examples: fast cycling, aerobics or heavy lifting; activity that makes you sweat or breathe hard. Include work, travel, home and leisure.",
+          "type": "integer",
+          "required": false,
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueInteger": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueInteger": 7
+            }
+          ]
+        },
+        {
+          "linkId": "914",
+          "text": "On a typical day when you did vigorous activity, how many minutes did you usually spend doing it?",
+          "type": "integer",
+          "required": false,
+          "repeats": false,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+              "valueInteger": 0
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
+              "valueInteger": 1440
+            }
+          ],
+          "enableWhen": [
+            {
+              "question": "904",
+              "operator": ">",
+              "answerInteger": 0
             }
           ]
         }
