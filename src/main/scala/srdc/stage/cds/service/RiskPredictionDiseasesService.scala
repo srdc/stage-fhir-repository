@@ -33,9 +33,10 @@ import scala.util.{Try, Using}
  *
  * Response: one card whose 'detail' is a JSON document
  * {"source": ..., "diseases": [{"id", "name", "group"}],
- *  "inputs": {"stratum", "rangeSource", "questions": {linkId: {"input", "unit", "min", "max", "diseases", "category", "level"}}}}
- * ('level': "suggested" for lab results that are often not at hand at the visit, see SuggestedCategories;
- * "required" for the rest)
+ *  "inputs": {"stratum", "rangeSource", "questions": {linkId:
+ *    {"input", "unit", "min", "max", "diseases", "category", "requiredBy", "suggestedBy"}}}}
+ * Required and suggested priorities are calculated per disease by the ML service.
+ * Inputs absent from both priority lists are optional for the corresponding disease.
  * ('inputs' is missing when the ML service does not describe its inputs).
  */
 class RiskPredictionDiseasesService(cdsServiceContext: CdsServiceContext) extends BaseCdsService(cdsServiceContext) {
@@ -46,16 +47,28 @@ class RiskPredictionDiseasesService(cdsServiceContext: CdsServiceContext) extend
     Future {
       val patient = patientResource(cdsServiceRequest)
       val gender = patient.flatMap(stringField(_, "gender")).map(_.toLowerCase)
-      val (source, names) = MLModelClient.getDiseases().filter(_.nonEmpty) match {
-        case Some(deployed) => ("ML service", deployed)
-        case None => ("built-in list (ML service not reachable)", StageDiseases.Known.map(_.name))
+      val age = patient.flatMap(stringField(_, "birthDate")).flatMap(ageInYears)
+      val modelInfo = MLModelClient.getInputs(
+        gender.filter(g => g == "male" || g == "female"),
+        age
+      )
+      val (source, names) = modelInfo match {
+        case Some(info) =>
+          ("ML service", info.inputs.flatMap(_.diseases).distinct.sorted)
+        case None =>
+          MLModelClient.getDiseases().filter(_.nonEmpty) match {
+            case Some(deployed) =>
+              ("ML service", deployed)
+            case None =>
+              ("built-in list (ML service not reachable)",
+                StageDiseases.Known.map(_.name))
+          }
       }
       val diseases =
         names.map(StageDiseases.describe)
           .filter(d => d.sex.isEmpty || gender.isEmpty || d.sex == gender)
           .map(d => Map("id" -> d.name, "name" -> d.name, "group" -> d.group))
-      val age = patient.flatMap(stringField(_, "birthDate")).flatMap(ageInYears)
-      val inputs = questionInputs(gender.filter(g => g == "male" || g == "female"), age)
+      val inputs = questionInputs(modelInfo)
       val detail = write(Map("source" -> source, "diseases" -> diseases) ++ inputs.map("inputs" -> _))
       responseBuilder
         .withCard(_.loadCardWithPostTranslation("card-risk-prediction-diseases", "diseasesJson" -> detail))
@@ -64,17 +77,25 @@ class RiskPredictionDiseasesService(cdsServiceContext: CdsServiceContext) extend
   }
 
   /** The model inputs the risk questionnaire asks for, by linkId (None if the ML service does not describe them) */
-  private def questionInputs(gender: Option[String], age: Option[Double])
-                            (implicit ex: ExecutionContext): Option[Map[String, Any]] =
+  private def questionInputs(
+      modelInfo: Option[MLModelClient.ModelInputs]
+  ): Option[Map[String, Any]] =
     for {
-      modelInputs <- MLModelClient.getInputs(gender, age)
+      modelInputs <- modelInfo
       links <- RiskPredictionDiseasesService.questionLinks
     } yield {
       val questions = modelInputs.inputs.flatMap { input =>
         links.get(input.name).map { linkId =>
-          linkId -> (Map[String, Any]("input" -> input.name, "type" -> input.`type`, "diseases" -> input.diseases,
-            "level" -> RiskPredictionDiseasesService.inputLevel(input.category)) ++
-            input.min.map("min" -> _) ++ input.max.map("max" -> _) ++ input.unit.map("unit" -> _) ++
+          linkId -> (Map[String, Any](
+            "input" -> input.name,
+            "type" -> input.`type`,
+            "diseases" -> input.diseases,
+            "requiredBy" -> input.required_by,
+            "suggestedBy" -> input.suggested_by
+          ) ++
+            input.min.map("min" -> _) ++
+            input.max.map("max" -> _) ++
+            input.unit.map("unit" -> _) ++
             input.category.map("category" -> _))
         }
       }.toMap
@@ -105,15 +126,6 @@ class RiskPredictionDiseasesService(cdsServiceContext: CdsServiceContext) extend
 
 object RiskPredictionDiseasesService {
   implicit private val formats: DefaultFormats.type = DefaultFormats
-
-  /**
-   * UB feature categories of lab results: often not available at the visit and the model imputes them, so the form
-   * suggests them rather than requiring them
-   */
-  val SuggestedCategories: Set[String] = Set("blood_marker", "urinalysis", "spirometry")
-
-  def inputLevel(category: Option[String]): String =
-    if (category.exists(SuggestedCategories.contains)) "suggested" else "required"
 
   /** STAGE model input name -> questionnaire linkId (read once; None if the file is missing or invalid) */
   lazy val questionLinks: Option[Map[String, String]] =
