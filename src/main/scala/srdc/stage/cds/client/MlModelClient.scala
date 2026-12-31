@@ -480,7 +480,9 @@ object MLModelClient {
                          allowed_values: Option[List[String]] = None,
                          unit: Option[String] = None,
                          category: Option[String] = None,
-                         diseases: List[String] = Nil
+                         diseases: List[String] = Nil,
+                         required_by: List[String] = Nil,
+                         suggested_by: List[String] = Nil
                        )
 
   case class ModelInputs(stratum: Option[String], range_source: Option[String], inputs: List[ModelInput])
@@ -504,7 +506,21 @@ object MLModelClient {
       val body = Await.result(Unmarshal(response.entity).to[String], 10.seconds)
       response.status match {
         case StatusCodes.OK =>
-          val inputs = parse(body).extract[ModelInputs]
+          val json = parse(body)
+
+          require(
+            (json \ "inputs") match {
+              case org.json4s.JsonAST.JArray(items) =>
+                items.nonEmpty && items.forall(input =>
+                  (input \ "required_by").isInstanceOf[org.json4s.JsonAST.JArray] &&
+                  (input \ "suggested_by").isInstanceOf[org.json4s.JsonAST.JArray]
+                )
+              case _ => false
+            },
+            "ML service response does not contain input priorities"
+          )
+
+          val inputs = json.extract[ModelInputs]
           println(s"[ML Model] Model inputs (${inputs.inputs.length}) for stratum ${inputs.stratum.getOrElse("all")}")
           Some(inputs)
         case status =>
