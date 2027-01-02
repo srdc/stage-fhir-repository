@@ -2,7 +2,7 @@
   "resourceType": "Questionnaire",
   "id": "stage_wp6_features",
   "url": "https://stage-healthy-aging.eu/feature-sets/stage_wp6_features",
-  "version": "1.4",
+  "version": "1.5",
   "name": "stage_wp6_features",
   "title": "STAGE WP6 features (human-facing questionnaire, prefilled from EHR)",
   "status": "draft",
@@ -52,6 +52,117 @@
             {
               "url": "http://hl7.org/fhir/StructureDefinition/maxValue",
               "valueInteger": 120
+            }
+          ]
+        },
+        {
+          "linkId": "1930",
+          "text": "Do you ever feel 'just miserable' for no reason?",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/ukbMentalHealthMapping",
+                "code": "1",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/ukbMentalHealthMapping",
+                "code": "0",
+                "display": "No"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/ukbMentalHealthMapping",
+                "code": "-1",
+                "display": "Do not know"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/ukbMentalHealthMapping",
+                "code": "-3",
+                "display": "Prefer not to answer"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "1960",
+          "text": "Do you often feel 'fed-up'?",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/ukbMentalHealthMapping",
+                "code": "1",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/ukbMentalHealthMapping",
+                "code": "0",
+                "display": "No"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/ukbMentalHealthMapping",
+                "code": "-1",
+                "display": "Do not know"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/ukbMentalHealthMapping",
+                "code": "-3",
+                "display": "Prefer not to answer"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "1980",
+          "text": "Are you a worrier?",
+          "type": "choice",
+          "required": false,
+          "repeats": false,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/ukbMentalHealthMapping",
+                "code": "1",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/ukbMentalHealthMapping",
+                "code": "0",
+                "display": "No"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/ukbMentalHealthMapping",
+                "code": "-1",
+                "display": "Do not know"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://stage-healthy-aging.eu/ValueSet/ukbMentalHealthMapping",
+                "code": "-3",
+                "display": "Prefer not to answer"
+              }
             }
           ]
         },
@@ -2494,75 +2605,6 @@
       ]
     },
     {
-      "linkId": "mood_phq2",
-      "text": "PHQ-2 Mood Check",
-      "type": "group",
-      "required": false,
-      "repeats": false,
-      "item": [
-        {
-          "linkId": "1960",
-          "text": "Fed-up feelings",
-          "type": "choice",
-          "required": false,
-          "repeats": false,
-          "answerOption": [
-            {
-              "valueCoding": {
-                "system": "https://stage-healthy-aging.eu/ValueSet/fedUpFeelingsMapping-values",
-                "code": "No",
-                "display": "No"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "https://stage-healthy-aging.eu/ValueSet/fedUpFeelingsMapping-values",
-                "code": "Yes",
-                "display": "Yes"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "https://stage-healthy-aging.eu/ValueSet/fedUpFeelingsMapping-values",
-                "code": "Unknown",
-                "display": "Unknown"
-              }
-            }
-          ]
-        },
-        {
-          "linkId": "1980",
-          "text": "Worrier feelings",
-          "type": "choice",
-          "required": false,
-          "repeats": false,
-          "answerOption": [
-            {
-              "valueCoding": {
-                "system": "https://stage-healthy-aging.eu/ValueSet/worrierFeelingsMapping-values",
-                "code": "No",
-                "display": "No"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "https://stage-healthy-aging.eu/ValueSet/worrierFeelingsMapping-values",
-                "code": "Yes",
-                "display": "Yes"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "https://stage-healthy-aging.eu/ValueSet/worrierFeelingsMapping-values",
-                "code": "Unknown",
-                "display": "Unknown"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "linkId": "diet_hdi2",
       "text": "Healthy Diet Index - Part 2 (fruit, vegetables, spreads)",
       "type": "group",
@@ -4477,36 +4519,6 @@
             {
               "url": "http://hl7.org/fhir/StructureDefinition/minValue",
               "valueDecimal": 0
-            }
-          ]
-        },
-        {
-          "linkId": "1930",
-          "text": "Miserableness",
-          "type": "choice",
-          "required": false,
-          "repeats": false,
-          "answerOption": [
-            {
-              "valueCoding": {
-                "system": "https://stage-healthy-aging.eu/ValueSet/miserablenessMapping-values",
-                "code": "Yes",
-                "display": "Yes"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "https://stage-healthy-aging.eu/ValueSet/miserablenessMapping-values",
-                "code": "No",
-                "display": "No"
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "https://stage-healthy-aging.eu/ValueSet/miserablenessMapping-values",
-                "code": "Unknown",
-                "display": "Unknown"
-              }
             }
           ]
         }
